@@ -2303,7 +2303,7 @@ document.getElementById('gpon').addEventListener('click',pushOn);document.getEle
 window.addEventListener('hashchange',pushUi);
 function cloudBoot(){showLogin('Cargando...');loadSDK(function(){try{FB=window.firebase;FB.initializeApp(window.ECO_FIREBASE);AUTH=FB.auth();DB=FB.firestore();
 var go=function(){try{DB.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}AUTH.onAuthStateChanged(onAuth)};
-if(localStorage.getItem('ecom:needclear')){DB.clearPersistence().catch(function(){}).then(function(){localStorage.removeItem('ecom:needclear');go()})}else go()}catch(e){showLogin('No se pudo iniciar el servicio.')}})}
+if(localStorage.getItem('ecom:needclear')){(function(){var d=0,f=function(){if(d)return;d=1;try{localStorage.removeItem('ecom:needclear')}catch(e){}go()};setTimeout(f,2500);DB.clearPersistence().catch(function(){}).then(f)})()}else go()}catch(e){showLogin('No se pudo iniciar el servicio.')}})}
 $('lgform').addEventListener('submit',function(e){e.preventDefault();var m=$('lgmsg');m.textContent='Entrando...';AUTH.signInWithEmailAndPassword($('lgem').value.trim(),$('lgpw').value).then(function(){$('lgpw').value=''}).catch(function(x){m.textContent=authErr(x)})});
 $('lgfor').addEventListener('click',function(){var em=$('lgem').value.trim(),m=$('lgmsg');if(!em){m.textContent='Escribe tu correo arriba y toca otra vez.';$('lgem').focus();return}AUTH.sendPasswordResetEmail(em).then(function(){m.textContent='Te enviamos un correo para crear una contraseña nueva.'}).catch(function(x){m.textContent=authErr(x)})});
 var AWAY=5*60000,IDLE=10*60000,LT=0;
